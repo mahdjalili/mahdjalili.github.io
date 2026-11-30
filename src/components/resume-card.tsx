@@ -38,9 +38,13 @@ export const ResumeCard = ({
     }
   };
 
+  const isExternal = !description && href?.startsWith("http");
+
   return (
     <Link
       href={href || "#"}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className="block cursor-pointer"
       onClick={handleClick}
     >
