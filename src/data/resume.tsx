@@ -141,6 +141,25 @@ export const DATA = {
 
   work: [
     {
+      company: 'Iran Center for Exchange of Currency and Gold',
+      href: 'https://ice.ir',
+      badges: [],
+      location: 'Tehran, Iran',
+      logoUrl: '/ice.jpg',
+      start: '2025',
+      roles: [
+        {
+          title: 'Backend Developer',
+          start: 'March 2026'
+        },
+        {
+          title: 'Frontend Developer',
+          start: '2025',
+          end: 'March 2026'
+        }
+      ]
+    },
+    {
       company: 'Tapsell',
       href: 'https://tapsell.ir',
       badges: [],
@@ -192,7 +211,7 @@ export const DATA = {
       href: 'https://paydar-co.com',
       badges: [],
       location: 'Tehran, Iran',
-      logoUrl: '',
+      logoUrl: '/paydar-poolad-pishro.png',
       start: 'December 2020',
       end: 'June 2023',
       subsidiaries: [
