@@ -256,12 +256,20 @@ export const DATA = {
   ] satisfies readonly WorkExperienceItem[],
   education: [
     {
+      school: 'Islamic Azad University, Science and Research Branch',
+      href: 'https://srb.iau.ir',
+      degree: '',
+      logoUrl: '/srbiau.png',
+      start: '2026',
+      end: 'Present'
+    },
+    {
       school: 'Hamedan University of Technology',
       href: 'https://hut.ac.ir',
       degree: 'Bachelor of Engineering - BE, Computer Engineering',
       logoUrl: '/hut.jpeg',
       start: '2020',
-      end: 'Present'
+      end: '2026'
     },
     {
       school: 'Technorobiran Robotics College',
