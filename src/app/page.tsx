@@ -10,6 +10,7 @@ import { DATA } from '@/data/resume';
 import { getBlogPosts } from '@/data/blog';
 import { defaultLanguage } from '@/config/languages';
 import { BlogCard } from '@/components/blog-card';
+import Image from 'next/image';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 
@@ -151,22 +152,51 @@ export default async function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <h2 className="text-xl font-bold">Licenses &amp; Certifications</h2>
           </BlurFade>
-          {DATA.certifications.map((cert, id) => (
-            <BlurFade
-              key={cert.credentialId}
-              delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-            >
-              <ResumeCard
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {DATA.certifications.map((cert, id) => (
+              <BlurFade
                 key={cert.credentialId}
-                href={cert.href}
-                logoUrl={cert.logoUrl}
-                altText={cert.issuer}
-                title={cert.title}
-                subtitle={cert.issuer}
-                period={cert.date}
-              />
-            </BlurFade>
-          ))}
+                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+              >
+                <Link
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block h-full"
+                >
+                  <Card className="flex h-full flex-col overflow-hidden border transition-all duration-300 ease-out hover:shadow-md">
+                    <div className="relative aspect-[2112/1632] w-full overflow-hidden border-b bg-white">
+                      <Image
+                        src={cert.image}
+                        alt={cert.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 220px"
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2.5 p-3">
+                      <Avatar className="size-8 flex-none border bg-white">
+                        <AvatarImage
+                          src={cert.logoUrl}
+                          alt={cert.issuer}
+                          className="object-contain p-1"
+                        />
+                        <AvatarFallback>{cert.issuer[0]}</AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <h3 className="truncate text-xs font-semibold leading-tight">
+                          {cert.title}
+                        </h3>
+                        <p className="truncate text-[11px] text-muted-foreground">
+                          {cert.issuer} · {cert.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              </BlurFade>
+            ))}
+          </div>
         </div>
       </section>
       <section id="skills">
@@ -276,14 +306,29 @@ export default async function Page() {
                     {rec.quote}
                   </Markdown>
                 </CardContent>
-                <CardFooter className="pt-3">
+                <CardFooter className="pt-4">
                   <Link
                     href={rec.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-semibold text-foreground hover:underline"
+                    className="group flex items-center gap-3"
                   >
-                    — {rec.author}
+                    <Avatar className="size-10 border">
+                      <AvatarImage
+                        src={rec.avatarUrl}
+                        alt={rec.author}
+                        className="object-cover"
+                      />
+                      <AvatarFallback>{rec.author[0]}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-xs font-semibold text-foreground group-hover:underline sm:text-sm">
+                        {rec.author}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {rec.role}
+                      </span>
+                    </div>
                   </Link>
                 </CardFooter>
               </Card>
