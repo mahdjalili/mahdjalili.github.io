@@ -193,7 +193,7 @@ export const DATA = {
       school: 'Technorobiran Robotics College',
       href: 'https://technorobiran.com',
       degree: 'Mechatronics, Robotics, and Automation Engineering',
-      logoUrl: '',
+      logoUrl: '/technorobiran.png',
       start: '2014',
       end: '2019'
     }
@@ -205,7 +205,8 @@ export const DATA = {
       date: 'April 2025',
       credentialId: '7c9bdedb-8f89-4193-a44f-892176963970',
       href: 'https://cs50.harvard.edu/certificates/7c9bdedb-8f89-4193-a44f-892176963970',
-      logoUrl: ''
+      logoUrl: '/certificates/harvard.svg',
+      image: '/certificates/cs50x-puzzle-day-2025.png'
     },
     {
       title: 'CS50x Puzzle Day 2024',
@@ -213,7 +214,8 @@ export const DATA = {
       date: 'April 2024',
       credentialId: '0f618a83-9011-424a-b9c7-578059000b9f',
       href: 'https://cs50.harvard.edu/certificates/0f618a83-9011-424a-b9c7-578059000b9f',
-      logoUrl: ''
+      logoUrl: '/certificates/harvard.svg',
+      image: '/certificates/cs50x-puzzle-day-2024.png'
     },
     {
       title: 'CS50x Puzzle Day 2023',
@@ -221,7 +223,8 @@ export const DATA = {
       date: 'April 2023',
       credentialId: 'd5a18a63-d01e-499f-9a8d-c8d4bd48588c',
       href: 'https://cs50.harvard.edu/certificates/d5a18a63-d01e-499f-9a8d-c8d4bd48588c',
-      logoUrl: ''
+      logoUrl: '/certificates/harvard.svg',
+      image: '/certificates/cs50x-puzzle-day-2023.png'
     }
   ],
   projects: [
@@ -313,7 +316,7 @@ export const DATA = {
       location: 'Kish, Iran',
       issuer: 'RoboCup Asia-Pacific',
       description: 'Team: Barcode · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-ap.png',
       links: []
     },
     {
@@ -322,7 +325,7 @@ export const DATA = {
       location: 'Kish, Iran',
       issuer: 'RoboCup Asia-Pacific',
       description: 'Team: Barcode · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-ap.png',
       links: []
     },
     {
@@ -331,7 +334,7 @@ export const DATA = {
       location: 'Tehran, Iran',
       issuer: 'Farzanegan 4 Highschool',
       description: 'Team: Barcode-TRI · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-junior.png',
       links: []
     },
     {
@@ -340,7 +343,7 @@ export const DATA = {
       location: 'Tehran, Iran',
       issuer: 'Farzanegan 4 Highschool',
       description: 'Team: Barcode-TRI · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-junior.png',
       links: []
     },
     {
@@ -349,7 +352,7 @@ export const DATA = {
       location: 'Bangkok, Thailand',
       issuer: 'RoboCup Asia-Pacific',
       description: 'Team: Barcode-TRI · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-ap.png',
       links: []
     },
     {
@@ -358,7 +361,7 @@ export const DATA = {
       location: 'Tehran, Iran',
       issuer: 'Iranian RoboCup Regional Committee and Qazvin Azad University',
       description: 'Team: Barcode-TRI · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/iranopen.png',
       links: []
     },
     {
@@ -367,13 +370,15 @@ export const DATA = {
       location: 'Tehran, Iran',
       issuer: 'Farzanegan 1 Highschool',
       description: 'Team: Barcode-TRI · League: RCJ Soccer Open',
-      image: '',
+      image: '/awards/robocup-junior.png',
       links: []
     }
   ],
   recommendations: [
     {
       author: 'Yones Sohrabi',
+      role: 'Software Engineer @ Baham · Co-Founder of LinkShim',
+      avatarUrl: '/people/yones-sohrabi.jpg',
       href: 'https://www.linkedin.com/in/yonessohrabi',
       quote:
         "I've had the pleasure of working alongside Mehdi for four years, and during that time, I've always been impressed by his skills and character. Mehdi is a seriously talented programmer, and you can always count on him to get things done. Whatever task you give him, he'll deliver it on time with high quality and great attention to detail.\n\n" +
