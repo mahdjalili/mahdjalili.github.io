@@ -33,6 +33,10 @@
     --ring: 0 0% 3.9%;
 
     --radius: 0.5rem;
+
+    --vt-duration-exit: 150ms;
+    --vt-duration-enter: 220ms;
+    --vt-duration-move: 320ms;
   }
 
   .dark {
@@ -142,4 +146,61 @@ code[data-line-numbers-max-digits='2'] > [data-line]::before {
 
 code[data-line-numbers-max-digits='3'] > [data-line]::before {
   width: 3rem;
+}
+
+/* Native React View Transitions */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--vt-duration-move);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide-y {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+::view-transition-new(.work-reveal) {
+  animation:
+    var(--vt-duration-enter) cubic-bezier(0.22, 1, 0.36, 1) both vt-fade,
+    var(--vt-duration-enter) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-y;
+}
+
+::view-transition-old(.work-collapse) {
+  animation:
+    var(--vt-duration-exit) ease-in both vt-fade reverse,
+    var(--vt-duration-exit) ease-in both vt-slide-y reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

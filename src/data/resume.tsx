@@ -1,6 +1,42 @@
 import { Icons } from '@/components/icons';
 import { HomeIcon, NotebookIcon } from 'lucide-react';
 
+export interface WorkRole {
+  readonly title: string;
+  readonly start: string;
+  readonly end?: string;
+  readonly location?: string;
+  readonly badges?: readonly string[];
+  readonly description?: string;
+}
+
+export interface WorkSubsidiary {
+  readonly company: string;
+  readonly href?: string;
+  readonly logoUrl?: string;
+  readonly location?: string;
+  readonly badges?: readonly string[];
+  readonly title: string;
+  readonly start: string;
+  readonly end?: string;
+  readonly description?: string;
+  readonly roles?: readonly WorkRole[];
+}
+
+export interface WorkExperienceItem {
+  readonly company: string;
+  readonly href?: string;
+  readonly logoUrl?: string;
+  readonly location: string;
+  readonly badges?: readonly string[];
+  readonly start: string;
+  readonly end?: string;
+  readonly title?: string;
+  readonly description?: string;
+  readonly roles?: readonly WorkRole[];
+  readonly subsidiaries?: readonly WorkSubsidiary[];
+}
+
 export const DATA = {
   name: 'Mahdi Jalili',
   initials: 'MJ',
@@ -109,27 +145,35 @@ export const DATA = {
       href: 'https://tapsell.ir',
       badges: [],
       location: 'Tehran, Iran',
-      title: 'Software Engineer',
       logoUrl: '/tapsell.jpeg',
-      start: 'January 2024',
-      end: 'May 2025',
-      description:
-        "Developed and maintained scalable front-end and web solutions to enhance user engagement and provide seamless experiences across Tapsell's advertising platforms."
-    },
-    {
-      company: 'Pixy',
-      href: 'https://pixy.ir',
-      badges: [],
-      location: 'Tehran, Iran',
-      title: 'Startup Trailblazer & Frontend Developer',
-      logoUrl: '/pixy.png',
       start: 'August 2023',
-      end: 'April 2025',
-      description:
-        'Leading development of a comprehensive AI platform that provides unified access to advanced AI models in Persian. ' +
-        'Implementing key features including AI-powered video subtitling, text-to-video conversion, image generation, ' +
-        'and multilingual chatbot capabilities. Developed a robust file management system and ensured seamless multilingual ' +
-        'support across all platform features, making AI tools accessible to Persian-speaking users.'
+      end: 'May 2025',
+      roles: [
+        {
+          title: 'Software Engineer',
+          start: 'January 2024',
+          end: 'May 2025',
+          description:
+            "Developed and maintained scalable front-end and web solutions to enhance user engagement and provide seamless experiences across Tapsell's advertising platforms."
+        }
+      ],
+      subsidiaries: [
+        {
+          company: 'Pixy',
+          href: 'https://pixy.ir',
+          badges: [],
+          location: 'Tehran, Iran',
+          title: 'Startup Trailblazer & Frontend Developer',
+          logoUrl: '/pixy.png',
+          start: 'August 2023',
+          end: 'April 2025',
+          description:
+            'Leading development of a comprehensive AI platform that provides unified access to advanced AI models in Persian. ' +
+            'Implementing key features including AI-powered video subtitling, text-to-video conversion, image generation, ' +
+            'and multilingual chatbot capabilities. Developed a robust file management system and ensured seamless multilingual ' +
+            'support across all platform features, making AI tools accessible to Persian-speaking users.'
+        }
+      ]
     },
     {
       company: 'LinkShim',
@@ -144,28 +188,39 @@ export const DATA = {
         'At LinkShim, I was part of an all-student dream team building a platform where students and entrepreneurs could connect, collaborate, and grow! 🌱'
     },
     {
-      company: 'Siliconamma | سیلیکون امّا',
-      href: 'https://siliconamma.ir',
+      company: 'Paydar Poolad Pishro',
+      href: 'https://paydar-co.com',
       badges: [],
       location: 'Tehran, Iran',
-      title: 'Podcast Host',
-      logoUrl: '/siliconamma.jpeg',
-      start: 'March 2021',
-      end: 'June 2023',
-      description:
-        'Hosted and produced insightful podcasts discussing cutting-edge tech trends and their impact, fostering a growing tech-savvy community.'
-    },
-    {
-      company: 'Tarhvar',
-      href: 'https://tarhvar.com',
-      badges: [],
-      location: 'Tehran, Iran',
-      title: 'Startup Trailblazer & Frontend Developer',
-      logoUrl: '/tarhvar.jpeg',
+      logoUrl: '',
       start: 'December 2020',
-      end: 'May 2023',
-      description:
-        'At Tarhvar, I helped launch a platform that empowers artists to turn their designs into merchandise and build their own online stores! Joining in the early days, I tackled both technical challenges and the fast-paced world of a growing startup.'
+      end: 'June 2023',
+      subsidiaries: [
+        {
+          company: 'Siliconamma | سیلیکون امّا',
+          href: 'https://siliconamma.ir',
+          badges: [],
+          location: 'Tehran, Iran',
+          title: 'Podcast Host',
+          logoUrl: '/siliconamma.jpeg',
+          start: 'March 2021',
+          end: 'June 2023',
+          description:
+            'Hosted and produced insightful podcasts discussing cutting-edge tech trends and their impact, fostering a growing tech-savvy community.'
+        },
+        {
+          company: 'Tarhvar',
+          href: 'https://tarhvar.com',
+          badges: [],
+          location: 'Tehran, Iran',
+          title: 'Startup Trailblazer & Frontend Developer',
+          logoUrl: '/tarhvar.jpeg',
+          start: 'December 2020',
+          end: 'May 2023',
+          description:
+            'At Tarhvar, I helped launch a platform that empowers artists to turn their designs into merchandise and build their own online stores! Joining in the early days, I tackled both technical challenges and the fast-paced world of a growing startup.'
+        }
+      ]
     },
     {
       company: 'Ponisha',
@@ -179,7 +234,7 @@ export const DATA = {
       description:
         'While working at Barnam, I was involved in building a dynamic digital platform that enhanced student-teacher-counselor interactions, improving accessibility and engagement in education.'
     }
-  ],
+  ] satisfies readonly WorkExperienceItem[],
   education: [
     {
       school: 'Hamedan University of Technology',
